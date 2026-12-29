@@ -1,0 +1,9 @@
+what	printed	place
+ratio	1.9	abstract; Section III.B; Table 3 Panel A (0.222 / 0.116)
+A_composite	-0.139	Table 3 Panel A, Emp., Baseline Composite (Anthropic)
+C_claude_W1	-0.116	Table 3 Panel A, Emp., Claude.ai consumer (W1)
+D_claude_W3	-0.163	Table 3 Panel A, Emp., Claude.ai consumer (W3)
+E_claude_W5	-0.222	Table 3 Panel A, Emp., Claude.ai consumer (W5)
+F_api_W3	-0.144	Table 3 Panel A, Emp., 1P API enterprise (W3)
+G_api_W5	-0.152	Table 3 Panel A, Emp., 1P API enterprise (W5)
+H_copilot	-0.191	Table 3 Panel A, Emp., Microsoft Copilot (raw)

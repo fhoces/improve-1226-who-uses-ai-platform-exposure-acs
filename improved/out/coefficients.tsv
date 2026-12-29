@@ -1,0 +1,43 @@
+run	variant	beta100	se100	n	occupations	z_mean	z_sd
+main	A_composite	-0.089563	0.032035	9616668	408	0.137468	0.184062
+main	C_claude_W1	-0.215432	0.032340	9916116	419	0.305290	0.889356
+main	D_claude_W3	-0.184511	0.029757	9916116	419	0.278246	0.740026
+main	E_claude_W5	-0.189727	0.029290	9916116	419	0.282031	0.610334
+main	F_api_W3	-0.205519	0.028588	9916116	419	0.331049	1.114421
+main	G_api_W5	-0.210886	0.028675	9916116	419	0.317487	1.119174
+main	H_copilot	-0.140190	0.038022	9749979	416	0.170696	0.097817
+runner-up: 2018-2024 only	A_composite	-0.100486	0.031995	6729891	408	0.136751	0.183673
+runner-up: 2018-2024 only	C_claude_W1	-0.255689	0.032916	6976080	419	0.309086	0.907357
+runner-up: 2018-2024 only	D_claude_W3	-0.224906	0.029915	6976080	419	0.281864	0.748063
+runner-up: 2018-2024 only	E_claude_W5	-0.224013	0.028343	6976080	419	0.284773	0.618933
+runner-up: 2018-2024 only	F_api_W3	-0.240373	0.030598	6976080	419	0.343203	1.155243
+runner-up: 2018-2024 only	G_api_W5	-0.249372	0.031556	6976080	419	0.334393	1.188504
+runner-up: 2018-2024 only	H_copilot	-0.109433	0.038099	6851519	416	0.170792	0.098120
+runner-up: averages for all measures	A_composite	-0.089563	0.032035	9616668	408	0.137468	0.184062
+runner-up: averages for all measures	C_claude_W1	-0.213359	0.030583	9916116	419	0.250805	0.842777
+runner-up: averages for all measures	D_claude_W3	-0.194166	0.028859	9916116	419	0.224077	0.674746
+runner-up: averages for all measures	E_claude_W5	-0.190812	0.029834	9916116	419	0.230980	0.555439
+runner-up: averages for all measures	F_api_W3	-0.200728	0.027304	9916116	419	0.283966	1.067445
+runner-up: averages for all measures	G_api_W5	-0.205073	0.028215	9916116	419	0.271434	0.991696
+runner-up: averages for all measures	H_copilot	-0.140190	0.038022	9749979	416	0.170696	0.097817
+runner-up: full task share to each occupation	A_composite	-0.089563	0.032035	9616668	408	0.137468	0.184062
+runner-up: full task share to each occupation	C_claude_W1	-0.217692	0.031421	9916116	419	0.314520	0.915172
+runner-up: full task share to each occupation	D_claude_W3	-0.187748	0.029302	9916116	419	0.285854	0.766301
+runner-up: full task share to each occupation	E_claude_W5	-0.193271	0.029028	9916116	419	0.290199	0.635335
+runner-up: full task share to each occupation	F_api_W3	-0.205145	0.028197	9916116	419	0.341125	1.164599
+runner-up: full task share to each occupation	G_api_W5	-0.208452	0.028232	9916116	419	0.329007	1.174895
+runner-up: full task share to each occupation	H_copilot	-0.140190	0.038022	9749979	416	0.170696	0.097817
+runner-up: unemployed left out (ESR 1, 2, 6)	A_composite	0.069898	0.031593	9272830	408	0.138086	0.183764
+runner-up: unemployed left out (ESR 1, 2, 6)	C_claude_W1	-0.012455	0.029764	9561506	419	0.309381	0.896425
+runner-up: unemployed left out (ESR 1, 2, 6)	D_claude_W3	0.007945	0.028079	9561506	419	0.281442	0.745376
+runner-up: unemployed left out (ESR 1, 2, 6)	E_claude_W5	0.011475	0.030431	9561506	419	0.285158	0.614139
+runner-up: unemployed left out (ESR 1, 2, 6)	F_api_W3	-0.020336	0.027163	9561506	419	0.335143	1.123867
+runner-up: unemployed left out (ESR 1, 2, 6)	G_api_W5	-0.027115	0.025883	9561506	419	0.321477	1.128454
+runner-up: unemployed left out (ESR 1, 2, 6)	H_copilot	0.040217	0.038737	9402429	416	0.171065	0.097474
+runner-up: employment-weighted z-score	A_composite	-0.089211	0.031909	9616668	408	0.140118	0.183338
+runner-up: employment-weighted z-score	C_claude_W1	-0.223877	0.033608	9916116	419	0.323909	0.924220
+runner-up: employment-weighted z-score	D_claude_W3	-0.190760	0.030765	9916116	419	0.291244	0.765089
+runner-up: employment-weighted z-score	E_claude_W5	-0.194800	0.030074	9916116	419	0.293563	0.626653
+runner-up: employment-weighted z-score	F_api_W3	-0.214269	0.029805	9916116	419	0.350838	1.161869
+runner-up: employment-weighted z-score	G_api_W5	-0.219726	0.029877	9916116	419	0.336836	1.166086
+runner-up: employment-weighted z-score	H_copilot	-0.138876	0.037665	9749979	416	0.171916	0.096900

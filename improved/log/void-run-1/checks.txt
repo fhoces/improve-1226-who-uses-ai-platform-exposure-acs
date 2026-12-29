@@ -1,0 +1,9 @@
+FAILED	MAIN ratio max|b|/min|b| over the seven built	ours 2.5490	printed 1.9	band out, rounds to 1.9 no
+info	largest |b|: ours C_claude_W1, printed E_claude_W5; smallest |b|: ours A_composite, printed C_claude_W1
+FAILED	side: A_composite	ours -0.0860 (se 0.0320, N 9668828)	printed -0.139
+FAILED	side: C_claude_W1	ours -0.2191 (se 0.0324, N 9968276)	printed -0.116
+FAILED	side: D_claude_W3	ours -0.1855 (se 0.0297, N 9968276)	printed -0.163
+FAILED	side: E_claude_W5	ours -0.1904 (se 0.0293, N 9968276)	printed -0.222
+FAILED	side: F_api_W3	ours -0.2049 (se 0.0285, N 9968276)	printed -0.144
+FAILED	side: G_api_W5	ours -0.2106 (se 0.0286, N 9968276)	printed -0.152
+FAILED	side: H_copilot	ours -0.1423 (se 0.0379, N 9802139)	printed -0.191

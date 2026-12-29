@@ -1,0 +1,5 @@
+C_claude_W1	tasks 3514	share total 100.000	share linked 95.551
+D_claude_W3	tasks 2616	share total 91.873	share linked 88.606
+E_claude_W5	tasks 3258	share total 92.971	share linked 90.183
+F_api_W3	tasks 2054	share total 87.838	share linked 85.326
+G_api_W5	tasks 2297	share total 90.288	share linked 88.234

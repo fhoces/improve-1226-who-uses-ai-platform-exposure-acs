@@ -1,0 +1,6 @@
+main	ratio 2.4054	max C_claude_W1 -0.2154	min A_composite -0.0896	persons 12983592	employed share (weighted) 0.8479
+runner-up: 2018-2024 only	ratio 2.5445	max C_claude_W1 -0.2557	min A_composite -0.1005	persons 9139673	employed share (weighted) 0.8507
+runner-up: averages for all measures	ratio 2.3822	max C_claude_W1 -0.2134	min A_composite -0.0896	persons 12983592	employed share (weighted) 0.8479
+runner-up: full task share to each occupation	ratio 2.4306	max C_claude_W1 -0.2177	min A_composite -0.0896	persons 12983592	employed share (weighted) 0.8479
+runner-up: unemployed left out (ESR 1, 2, 6)	ratio 8.7974	max A_composite 0.0699	min D_claude_W3 0.0079	persons 12520593	employed share (weighted) 0.8818
+runner-up: employment-weighted z-score	ratio 2.5095	max C_claude_W1 -0.2239	min A_composite -0.0892	persons 12983592	employed share (weighted) 0.8479

@@ -1,0 +1,36 @@
+esr1236_all rows 12983592 drops {'esr': 108816, 'nosoc': 0, 'unmapped': 591958, 'pre2018': 0} acs18 codes 529 acs10 codes 478 acs10 unmapped 45 acs10 same code 390
+main	ratio 2.4054	max C_claude_W1 -0.2154	min A_composite -0.0896	persons 12983592	employed share (weighted) 0.8479
+esr1236_2018on rows 9139673 drops {'esr': 77155, 'nosoc': 0, 'unmapped': 0, 'pre2018': 0} acs18 codes 529 acs10 codes 478 acs10 unmapped 45 acs10 same code 390
+runner-up: 2018-2024 only	ratio 2.5445	max C_claude_W1 -0.2557	min A_composite -0.1005	persons 9139673	employed share (weighted) 0.8507
+runner-up: averages for all measures	ratio 2.3822	max C_claude_W1 -0.2134	min A_composite -0.0896	persons 12983592	employed share (weighted) 0.8479
+runner-up: full task share to each occupation	ratio 2.4306	max C_claude_W1 -0.2177	min A_composite -0.0896	persons 12983592	employed share (weighted) 0.8479
+esr126_all rows 12520593 drops {'esr': 592747, 'nosoc': 0, 'unmapped': 571026, 'pre2018': 0} acs18 codes 529 acs10 codes 478 acs10 unmapped 45 acs10 same code 390
+runner-up: unemployed left out (ESR 1, 2, 6)	ratio 8.7974	max A_composite 0.0699	min D_claude_W3 0.0079	persons 12520593	employed share (weighted) 0.8818
+runner-up: employment-weighted z-score	ratio 2.5095	max C_claude_W1 -0.2239	min A_composite -0.0892	persons 12983592	employed share (weighted) 0.8479
+FAILED	MAIN ratio max|b|/min|b| over the seven built	ours 2.4054	printed 1.9	band out, rounds to 1.9 no
+info	largest |b|: ours C_claude_W1, printed E_claude_W5; smallest |b|: ours A_composite, printed C_claude_W1
+FAILED	side: A_composite	ours -0.0896 (se 0.0320, N 9616668)	printed -0.139
+FAILED	side: C_claude_W1	ours -0.2154 (se 0.0323, N 9916116)	printed -0.116
+FAILED	side: D_claude_W3	ours -0.1845 (se 0.0298, N 9916116)	printed -0.163
+FAILED	side: E_claude_W5	ours -0.1897 (se 0.0293, N 9916116)	printed -0.222
+FAILED	side: F_api_W3	ours -0.2055 (se 0.0286, N 9916116)	printed -0.144
+FAILED	side: G_api_W5	ours -0.2109 (se 0.0287, N 9916116)	printed -0.152
+FAILED	side: H_copilot	ours -0.1402 (se 0.0380, N 9749979)	printed -0.191
+     1024.40 real      1556.52 user       146.28 sys
+          2552020992  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            92501274  page reclaims
+                 202  page faults
+                   0  swaps
+                 105  block input operations
+                  32  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4798  voluntary context switches
+              222807  involuntary context switches
+      13530516228922  instructions retired
+       5971244544101  cycles elapsed
+          2257325080  peak memory footprint

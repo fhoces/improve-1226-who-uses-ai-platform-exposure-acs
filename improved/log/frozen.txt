@@ -1,0 +1,117 @@
+Study 1226, "Who Uses AI? Platform Selection and the Measurement of Occupational AI Exposure" (Yin and Ogut, 2026, arXiv v2).
+GATE ANSWERS, written before any value of a result was seen. Clock: Tue Dec 29 10:40:08 PST 2026
+
+Main output: changing only the AI platform behind the exposure measure moves the employment coefficient after ChatGPT by a
+factor of 1.9 (abstract; Section III.B; Table 3 Panel A, column Emp.). Person-level WLS on the ACS 2015 to 2024, ages 16 to 64,
+13,104,072 person-years (v1 Appendix D.1). Read from the table only to know which variants enter: 0.222/0.116 = 1.9 uses the eight
+non-reweighted variants (both reweighted variants left out), as the score line already notes. No coefficient was computed by us.
+
+(a) Census PUMS API, api.census.gov/data/<year>/acs/acs1/pums, checked 29 December 2026:
+    - 2015 to 2019 and 2021 to 2024: the data endpoint answers 200, and SOCP, OCCP, ESR, COW, AGEP, SEX, MAR, SCHL, NOC, PWGTP,
+      WAGP, WKHP, HISP, RAC1P all exist. Weeks worked: WKW (categories) to 2018, WKWN (continuous) from 2019. State comes from the
+      geography (for=state:*); the ST variable page answers 404 in 2023 and 2024, which does not matter.
+    - 2020: MISSING. The 2020 acs1 pums endpoint and every variable page answer 404; the list of 2020 datasets of the API
+      (api.census.gov/data/2020.json) holds only acs5 pums and acs5 pumspr. The paper uses ten survey years including 2020
+      (IPUMS carries the experimental 2020 1-year file). A needed year is missing from the API.
+    - The paper's controls map to API variables (sex SEX, married MAR, three education indicators SCHL, age AGEP, own children NOC);
+      employment ESR, wage-and-salary COW 1 to 5, weight PWGTP. The occupation crosswalk from ACS SOCP (with X wildcards, and the
+      2010-based codes of 2015 to 2017) to six-digit SOC 2018 and to NEM codes is the authors' own file, described and not supplied.
+(b) Size of the pull. Probe: Ohio (state 39), 2019, get=SOCP,ESR,AGEP,SEX,MAR,SCHL,NOC,PWGTP,WAGP,WKWN with AGEP=16:64 and COW=1:5
+    (request: https://api.census.gov/data/2019/acs/acs1/pums?get=SOCP,ESR,AGEP,SEX,MAR,SCHL,NOC,PWGTP,WAGP,WKWN&for=state:39&AGEP=16:64&COW=1:5&key=KEY):
+    57,701 rows, 4.03 MB, 69.8 bytes a row. Ohio 2017 with WKW: 58,202 rows, 4.01 MB. Ohio is about 3.6 percent of the US
+    population, so about 1.6 million rows and 110 MB a year nationally; about 1.0 GB for the nine available years (about 0.8 GB
+    with the eight regression variables alone). The paper's own count (13.1 million person-years) agrees with this order.
+    The tabulate= form returns weighted counts by cells; with age and age squared among the controls the cells are about as many as
+    the persons, so it does not shrink the pull. Without controls it would be small, but that is a different regression.
+    OVER the 100 MB limit, by about ten times.
+(c) Exposure inputs, all public:
+    - Anthropic Economic Index, Hugging Face dataset Anthropic/EconomicIndex: Wave 1 release_2025_02_10/onet_task_mappings.csv
+      (0.46 MB); Wave 3 release_2025_09_15 raw files (claude_ai 18.9 MB, 1p_api 7.0 MB); Wave 5 release_2026_03_24 raw files
+      (claude_ai 103.3 MB, above the 50 MB download limit; 1p_api 44.0 MB).
+    - Massenkoff and McCrory (2026) composite: same dataset, labor_market_impacts/2026_03/job_exposure.csv (37 KB) and
+      task_penetration.csv (1.9 MB).
+    - Microsoft Copilot applicability score (Tomlinson et al. 2025): github.com/microsoft/working-with-ai, ai_applicability_scores.csv (50 KB).
+    - BLS OEWS May 2024 (workforce density, needed for the two reweighted variants and the workforce-density composite): bls.gov
+      refuses scripts; for the browser.
+    The AEI and the composite are published by Anthropic, the maker of the model this agent runs on.
+
+RESULT OF THE GATE: FAILED on two counts, stopped here. (1) A needed year, 2020, is missing from the API. (2) The pull is about
+1.0 GB, over the 100 MB limit. Nothing was downloaded beyond the two Ohio probes (held in memory, not kept) and two file lists.
+
+=====================================================================================================================
+RESUME (the project lead allowed the API pull for 2015-2019 and 2021-2024 and the 103 MB Wave 5 file). FROZEN BEFORE ANY
+PULL OR RUN. Clock: Tue Dec 29 11:10:33 PST 2026
+Seen so far: the paper's Tables 1 and 3, the AEI documentation files and the labor_market_impacts README. No data file opened,
+no coefficient of ours computed.
+
+1. YEARS. Sample years 2015-2019 and 2021-2024 (2020 has no one-year file in the API). Post = 1 for 2023 and 2024, 0 otherwise.
+   Year fixed effects for the nine years present. The report will say that the sample differs from the paper's (no 2020).
+
+2. OCCUPATION CROSSWALK (the authors' file is not supplied). The occupation unit o is the ACS SOCP code of the 2018 basis
+   (codes used in the 2018 to 2024 files, X wildcards kept as their own codes); the occupation fixed effect is on this code.
+   a. Persons 2018-2024: SOCP as recorded. Persons 2015-2017 (SOCP of the 2010 basis): a code that also occurs in 2018-2024 keeps
+      it. Otherwise it goes to the 2018-basis ACS code linked by the most O*NET task rows in the Anthropic file
+      labor_market_impacts/2026_12/task_matches.csv (O*NET 20.1 occupation of SOC 2010 -> O*NET 27.2 occupations of SOC 2018;
+      the 2010 ACS code covers the SOC 2010 detailed codes that start with its digits before the X; the linked SOC 2018 detailed
+      codes are assigned to ACS 2018-basis codes by rule c). Ties: the lowest code. No link: the person-year is dropped.
+   b. SOC detailed code to ACS code (rule c): an ACS code without X covers the SOC detailed code equal to it; an ACS code with X
+      covers the SOC detailed codes that start with its digits before the first X and are not covered by another ACS code of
+      the same basis without X or with a longer prefix.
+   c. Measures that are shares of conversations (the five AEI waves) are SUMMED over the SOC codes an ACS code covers; measures
+      that are intensities (the composites, Copilot) are AVERAGED without weights. An ACS code that covers no SOC code present
+      in a measure's table is missing for that measure (the person-year leaves that variant's regression).
+   Runner-up (named): the sample 2018-2024 only (no 2010-basis codes), everything else equal. Second runner-up for rule c:
+   averages for all measures.
+
+3. VARIANTS OF THE MAIN NUMBER. The 1.9 is 0.222 (Claude.ai consumer Wave 5) over 0.116 (Claude.ai consumer Wave 1): the ratio of
+   the largest to the smallest absolute employment coefficient over the eight variants that are not workforce-reweighted:
+   (A) baseline composite, (C) Claude.ai W1, (D) Claude.ai W3, (E) Claude.ai W5, (F) 1P API W3, (G) 1P API W5, (H) Copilot raw,
+   (J) composite with Wave 5 AEI weights. The two reweighted variants (B composite reweighted, I Copilot reweighted) need the
+   BLS OEWS May 2024 file (bls.gov refuses scripts: browser list) and are not in the main number; they are not built.
+   Inputs: A = job_exposure.csv of labor_market_impacts/2026_03 (the March 2026 report the paper cites), its observed-exposure
+   column. C = release_2025_02_10/onet_task_mappings.csv. D, F = release_2025_09_15 raw claude_ai and 1p_api files. E, G =
+   release_2026_03_24 raw files. AEI waves: global rows, facet onet_task, variable onet_task_pct; "none" and "not_classified"
+   left out. Task to occupation: the task text (lowercase, trimmed) is linked to O*NET 27.2 occupations through task_matches.csv
+   (task_20_1 -> onetsoc_code_27_2 list); the share is split equally over the listed occupations (runner-up: the full share to
+   each); unmatched tasks are left out; occupation shares are summed to six-digit SOC 2018. A SOC 2018 occupation listed in
+   task_matches with no share of the wave gets 0. H = ai_applicability_scores.csv (Microsoft), score by SOC code, averaged to
+   six-digit. J: built only if task_penetration.csv shows the task terms that make the composite (a usage term and the other
+   terms whose product or sum gives job_exposure); then the usage term is replaced by the Wave 5 task shares, Claude.ai and 1P
+   API pooled by counts (runner-up: Claude.ai only). If the formula cannot be read from the file, J is not built and the main
+   number is the ratio over the seven others, said so in the report.
+
+4. MATCH RULE. Main number: max |beta| / min |beta| over the variants built. Target 1.9. Match = within 4 percent of 1.9 (1.824
+   to 1.976) AND it rounds to 1.9 (two digits: 1.85 to 1.95); both conditions hold together. The wrong variant this guards
+   against: the ratio over all ten printed variants with Copilot reweighted as the smallest, 0.222/0.110 = 2.02. Side numbers
+   (a miss on them keeps the level): each of the eight coefficients (beta x 100) against Table 3 Panel A, within 4 percent and
+   same sign; the band of -0.116 (-0.1206 to -0.1114) and of -0.222 does not hold another printed variant, so the band alone
+   decides them. Also side: which two variants give the max and min (W5 consumer, W1 consumer).
+   Intermediate free targets (Table 1): employed mean 0.844 (person-weighted, analytic sample); N of the composite sample
+   8,630,961 and the range 8,630,961 to 12,279,674 (ours differs by design: no 2020).
+
+5. MODEL. Person-level weighted least squares: employed (ESR 1 or 2) on z(E_o) x Post, with fixed effects for occupation (unit
+   of point 2), state (51 incl. DC) and year; controls female (SEX=2), married (MAR=1), high school only (SCHL 16-17), some
+   college incl. associate (SCHL 18-20), bachelor's or higher (SCHL 21-24; less than high school omitted), age, age squared,
+   number of own children (NOC; N/A set to 0). Weights PWGTP. Standard errors clustered by state, factor G/(G-1).
+   Sample: ages 16-64, COW 1-5 (wage and salary, private and government), ESR in 1, 2, 3, 6 (civilian: armed forces 4, 5 out),
+   an occupation code linked by point 2, non-missing exposure for the variant. Reason for keeping the unemployed although v1
+   Appendix D.1 says empstat 1 or 3: with only employed and not-in-labor-force persons, labor-force participation would equal
+   employment, and Table 3 prints different coefficients for the two. Runner-up: ESR 1, 2, 6 (the text as written).
+   z-score: person-weighted (PWGTP) mean and SD of E over the variant's regression sample. Runner-up: employment-weighted
+   (PWGTP times employed) moments, the wording of the table note.
+   Estimation: occupation fixed effect removed by weighted within-transformation (exact); state and year as dummies; X'WX in
+   chunks. The estimator is tested against a direct dummy regression on made-up files.
+Tests that must fail: a planted wrong filter (ages 16-70), a wrong weight (unweighted), a wrong merge key (exposure shifted to
+the next occupation code), and the z-score skipped (only changes scale: must change beta).
+Nothing above will be changed after the run; later notes go below with a date.
+
+Added Tue Dec 29 11:42:59 PST 2026: applying the conditional rule of point 3 after opening the input files (before any regression): task_penetration.csv
+holds two columns (task, penetration), not the terms of the composite, so variant J is not built; the main number is the ratio over
+seven variants. Also added: the AEI task statements file was not needed (task_matches.csv links the task texts directly).
+
+Added Tue Dec 29 11:47:37 PST 2026: a clean-copy run gave other coefficients than the first run (N 9,990,531 against 9,968,276 for the AEI variants).
+Cause: rule 2b gave no order between wildcard codes with the same digit prefix (1721XX/1721YY, 1940XX/1940YY, 434XXX/434YYY,
+4750XX/4750YY), so the choice followed Python's random set order. Fixed: ties go to the lowest code (XX). Both earlier runs are
+void; the panels were rebuilt and every run repeated. The first run's ratio was 2.549 (kept here for the record).
+
+Note at publication (29 December 2026): line 4 was reworded so that it does not copy a phrase of the paper; no choice changed.
