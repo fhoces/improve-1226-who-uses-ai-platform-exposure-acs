@@ -5,8 +5,8 @@
 | Study | Who Uses AI? Platform Selection and the Measurement of Occupational AI Exposure |
 | Authors | Michelle Yin and Burhan Ogut, 2026 |
 | Version used | arXiv 2605.21743, version 2 (27 May 2026); version 1 for its Online Appendix D |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 5 of 7: our code runs from public raw data; the main number misses |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 4 of 6: our code runs from public raw data; the main number misses |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 8.72 dollars at API list prices: 5.46 for the searches, the code and its checks and 3.26 for the second check and this repository |
