@@ -1,0 +1,16 @@
+measure	printed_beta100	ours_beta100	percent_off	same_sign	within_10_percent	n_person_years
+A_composite	-0.139	-0.0919	+33.9	yes	no	12947944
+C_claude_W1	-0.116	-0.1549	-33.5	yes	no	13248071
+D_claude_W3	-0.163	-0.0870	+46.6	yes	no	13248071
+E_claude_W5	-0.222	-0.1229	+44.7	yes	no	13248071
+F_api_W3	-0.144	-0.1728	-20.0	yes	no	13248071
+G_api_W5	-0.152	-0.1772	-16.6	yes	no	13248071
+H_copilot	-0.191	-0.1661	+13.0	yes	no	13086486
+ratio	1.9	2.0371	+7.2	yes	yes	
+# max |beta|: G_api_W5; min |beta|: D_claude_W3 (printed: max E_claude_W5, min C_claude_W1)
+# within 10 percent: 0 of 7; persons in the panel (person-years linked): 13529796
+# Sensitivity, not the frozen rule (30 December 2026): ACS codes of digits only that are no SOC detailed code read as wildcards (trailing zeros stripped), switch GROUPED_CODES in code/crosswalk.py. Seven main variants only.
+# Checker's mine.py --agg: 2.0253 (max G, min D); A -0.0944 C -0.1553 D -0.0873 E -0.1232 F -0.1728 G -0.1768 H -0.1683.
+# Checker's mine.py --agg --builder-map2: 2.0391 (max G, min D); A -0.0920 C -0.1547 D -0.0869 E -0.1226 F -0.1727 G -0.1771 H -0.1664.
+# Remaining gap: under the reading, 2010 code 391021 goes to 391000 here (task links counted per SOC code) and to 1191XX in mine.py (per task row and ACS code). Setting that third code too, mine.py gives 2.0371 and all seven coefficients equal to four decimals.
+# Rule log/after-miss-rule-2026-12-30.txt: point 1 held (2.037, 7.2 percent off, inside 1.71 to 2.09). Point 2 failed (max G 1P API W5, min D Claude.ai W3; printed max E Claude.ai W5, min C Claude.ai W1). Point 3 failed (same sign 7 of 7, within 10 percent 0 of 7, need 4). Verdict: stays 4.

@@ -1,10 +1,33 @@
 """Occupation crosswalk (frozen point 2). ACS SOCP codes: digits, with letters (X, Y) as wildcards at the end."""
 import csv, os, collections, re
 
+# Grouped codes: sensitivity, not the frozen rule; added 30 December 2026. Off unless GROUPED_CODES=<exposure folder> is set.
+# Then an ACS code of digits only that is not itself a SOC detailed code (universe: SOC codes of task_matches, both bases,
+# the composite and the Copilot file) acts as a wildcard on its digits with trailing zeros stripped (412010 -> 41201).
+GROUPED = os.environ.get("GROUPED_CODES")
+_SOCDET = None
+
+def _grouped(code):
+    global _SOCDET
+    if not GROUPED or not code.isdigit():
+        return False
+    if _SOCDET is None:
+        _SOCDET = set()
+        with open(os.path.join(GROUPED, "labor_market_impacts_2026_12_task_matches.csv"), newline="") as f:
+            for r in csv.DictReader(f):
+                _SOCDET |= {c.strip()[:7].replace("-", "") for c in r["onetsoc_code_27_2"].split(";") if c.strip()}
+                _SOCDET.add(r["onetsoc_code_20_1"][:7].replace("-", ""))
+        for fn, col in (("labor_market_impacts_2026_03_job_exposure.csv", "occ_code"), ("copilot_ai_applicability_scores.csv", "SOC Code")):
+            with open(os.path.join(GROUPED, fn), newline="") as f:
+                _SOCDET |= {r[col].strip()[:7].replace("-", "") for r in csv.DictReader(f)}
+    return code not in _SOCDET
+
 def is_wild(code):
-    return bool(re.search(r"[^0-9]", code))
+    return bool(re.search(r"[^0-9]", code)) or _grouped(code)
 
 def prefix(code):
+    if _grouped(code):
+        return code.rstrip("0")
     m = re.match(r"^[0-9]*", code)
     return m.group(0)
 

@@ -1,0 +1,1 @@
+main	ratio 2.0371	max G_api_W5 -0.1772	min D_claude_W3 -0.0870	persons 13529796	employed share (weighted) 0.8477

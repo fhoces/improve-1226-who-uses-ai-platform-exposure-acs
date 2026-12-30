@@ -53,3 +53,16 @@ Python 3.11 with numpy, pandas and (for the tests) statsmodels. `python3 code/pu
 ## Note of 29 December 2026: the 10 percent match rule
 
 On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 4 of 6, does not change. The main number, 2.405 against 1.9 (27 percent above), is still a miss, and no single coefficient lies within 10 percent of its printed value (the closest, 13.5 percent off). The second checker's sensitivity run that reads grouped codes as groups gives 2.03, 6.8 percent above 1.9 and so within 10 percent. That reading was not fixed before the run; whether it counts as a form found after a miss is left to the project lead.
+
+## Note of 30 December 2026: the grouped-codes reading checked, the level stays 4
+
+The note above left open whether the second checker's grouped-codes reading (2.03) counts as a form found after a miss. On 30 December 2026 the project lead asked for that reading to be run in this code and its seven coefficients compared with the printed ones first. The rule for the decision was written down before the run (`log/after-miss-rule-2026-12-30.txt`): the ratio within 10 percent of 1.9, the same two measures as largest and smallest as in the paper, and at least four of the seven coefficients within 10 percent.
+
+The reading is a switch in `code/crosswalk.py`, off by default: with `GROUPED_CODES` set to the exposure folder, an ACS occupation code of digits only that is not itself a SOC detailed code acts as a wildcard on its digits with trailing zeros stripped (412010 covers 41201x). It is a sensitivity, not the rule fixed before the run. With the switch off every default cover map is identical to before, and the tests pass. Results are in `out/after-miss-grouped/`.
+
+- Ratio: 2.037 against 1.9, 7.2 percent above: within 10 percent.
+- Largest and smallest: 1P API Wave 5 (-0.177) and Claude.ai Wave 3 (-0.087); in the paper, Claude.ai Wave 5 (-0.222) and Claude.ai Wave 1 (-0.116).
+- Coefficients (beta x 100, ours against printed): composite -0.092 / -0.139; Claude.ai W1 -0.155 / -0.116; W3 -0.087 / -0.163; W5 -0.123 / -0.222; 1P API W3 -0.173 / -0.144; API W5 -0.177 / -0.152; Copilot -0.166 / -0.191. All seven have the paper's sign; none is within 10 percent (the closest, Copilot, is 13 percent off).
+- The second checker's own program, set the same way on three occupation codes, gives 2.037 and the same seven coefficients to four decimals.
+
+The ratio lands near 1.9 through other measures than the paper's, and the coefficients themselves do not agree with the printed ones. A form that gives the main number but misses the study's own other figures does not count as a form found after a miss (the project lead's ruling on another study, 29 December 2026). The level stays 4 of 6, a miss.

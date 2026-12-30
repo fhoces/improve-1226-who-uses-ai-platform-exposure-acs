@@ -1,0 +1,16 @@
+Rule for the grouped-codes reading of study 1226, written 30 December 2026 before the run in the builder's code.
+(The second checker's own program already gave, on 29 December, 2.03 with max API W5 and min Claude.ai W3. Its
+seven coefficients were in mine.txt but not compared with the printed ones. This rule is written knowing that.)
+
+Project lead, 30 December 2026: level 5 with the mark "form chosen after the miss" (improvement answer 181) only if the
+main number holds within 10 percent and the coefficients do not contradict it (precedent 5088: a form that misses the
+study's own other figures does not count). Otherwise it stays 4.
+
+How this is applied here:
+1. Main number: max |beta| / min |beta| over the seven built measures, within 10 percent of 1.9 (1.71 to 2.09).
+2. The printed ratio is 0.222 / 0.116: Claude.ai Wave 5 is the largest and Claude.ai Wave 1 the smallest (Table 3 Panel A).
+   The ratio counts as held by the coefficients only if the run names the same two measures as largest and smallest.
+   If other measures give the ratio, the 1.9 is a coincidence of the form, and the form contradicts the paper's own figures.
+3. The seven coefficients, each against its printed value: same sign, and at least four of seven within 10 percent.
+   Fewer than four within 10 percent is a contradiction.
+Level 5 needs 1, 2 and 3. Any failure: stays 4, and the comparison is recorded.

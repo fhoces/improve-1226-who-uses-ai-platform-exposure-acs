@@ -25,3 +25,5 @@ Every input file with its address, size and sha256 is in `improved/inputs/SOURCE
 ## Running
 
 See `improved/README.md`. The pull is about 1 GB uncompressed; the full run takes about 17 to 19 minutes and 2.4 GB of memory on two cores.
+
+**30 December 2026.** A sensitivity that reads grouped ACS occupation codes as groups (switch `GROUPED_CODES` in `improved/code/crosswalk.py`, off by default) gives a ratio of 2.04, within 10 percent of 1.9, but through other measures than the paper's and with none of the seven coefficients within 10 percent of its printed value. The level stays 4. See the note of 30 December 2026 in the report and `improved/out/after-miss-grouped/`.
