@@ -49,3 +49,7 @@ Python 3.11 with numpy, pandas and (for the tests) statsmodels. `python3 code/pu
 
 ## 9. Files
 `code/` (pull, exposure measures, crosswalk, panel, estimator, run), `test/` (made-up data tests, printed targets, comparison), `inputs/SOURCES.tsv`, `out/` (coefficients, checks, choices), `log/frozen.txt` (choices frozen before the run).
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 4 of 6, does not change. The main number, 2.405 against 1.9 (27 percent above), is still a miss, and no single coefficient lies within 10 percent of its printed value (the closest, 13.5 percent off). The second checker's sensitivity run that reads grouped codes as groups gives 2.03, 6.8 percent above 1.9 and so within 10 percent. That reading was not fixed before the run; whether it counts as a form found after a miss is left to the project lead.
